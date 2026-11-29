@@ -24,7 +24,13 @@ describes it.
 3. Cubase starten (oder *Studio → VST-PlugIn-Manager → Aktualisieren*). HYDRATE steht unter den Instrumenten,
    Hersteller swtdr34mz.
 
-**Mac (Ableton, Logic, ...):** Am besten die `.tar.gz` nehmen. `HYDRATE.vst3` nach `~/Library/Audio/Plug-Ins/VST3/`,
+**Mac (Ableton, Logic, ...):** Am einfachsten mit dem Installer `HYDRATE-macOS.pkg`: doppelklicken, durchklicken,
+fertig. Er legt VST3, AU und die App an ihren Platz (unter *Anpassen* lässt sich jedes einzeln abwählen), ein Terminal
+ist nicht nötig. Der Installer ist nicht von Apple signiert: Sagt der Mac beim Öffnen, er könne ihn nicht prüfen,
+*Systemeinstellungen → Datenschutz & Sicherheit → Trotzdem öffnen* wählen. Entfernen: `HYDRATE.vst3`,
+`HYDRATE.component` und `HYDRATE.app` aus diesen Ordnern löschen.
+
+Oder von Hand mit der `.tar.gz`: `HYDRATE.vst3` nach `~/Library/Audio/Plug-Ins/VST3/`,
 `HYDRATE.component` nach `~/Library/Audio/Plug-Ins/Components/`. Dann einmal im Terminal:
 ```
 xattr -cr ~/Library/Audio/Plug-Ins/VST3/HYDRATE.vst3 ~/Library/Audio/Plug-Ins/Components/HYDRATE.component
@@ -92,7 +98,8 @@ name again brings the whole panel back. Drag the window's corner for the panel's
 cmake -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build --config Release
 ```
-JUCE 8 comes from GitHub. The engine's tests: `cmake -S tests -B build-tests && cmake --build build-tests &&
+JUCE 8 comes from GitHub. The Mac installer from that build: `packaging/macos/build_pkg.sh` (makes
+`HYDRATE-macOS.pkg`; `INSTALLER_IDENTITY` signs it). The engine's tests: `cmake -S tests -B build-tests && cmake --build build-tests &&
 build-tests/engine_tests`.
 
 ## License
